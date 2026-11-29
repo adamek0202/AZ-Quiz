@@ -65,7 +65,7 @@ namespace AZ_Kviz.Forms
             catch (Exception ex)
             {
                 MsgBoxes.ErrorBox("Chyba načítání otázek");
-                Log.Error($"Chyba načítání otázek do editoru: {ex.Message}");
+                Log.Error(ex, "Při načítání otázek do editoru došlo k chybě");
             }
         }
 
@@ -149,7 +149,7 @@ namespace AZ_Kviz.Forms
             catch (Exception ex)
             {
                 MsgBoxes.ErrorBox("Chyba při ukládání otázek");
-                Log.Error($"Ukládání otázek selhalo: {ex.Message}");
+                Log.Error(ex, "Chyba při ukládání otázek");
             }
             finally
             {
@@ -229,7 +229,7 @@ namespace AZ_Kviz.Forms
                     }
                     catch (Exception ex)
                     {
-                        Log.Error($"Chyba při mazání stornované sady: {ex.Message}");
+                        Log.Error(ex, "Při mazání sady {SetId}", _currentSetId);
                         MsgBoxes.WarningBox("V aplikaci došlo k chybě");
                     }
                 }
@@ -303,16 +303,21 @@ namespace AZ_Kviz.Forms
                 UseWaitCursor = true;
 
 
-                DataTable tempTable = targetTable.Copy();
-
-                ImportResult result = await Task.Run(() => Importer.ImportFile(selectedFilePath, tempTable));
-
-                if (result.Success)
+                using (var form = new ImportProgressForm())
                 {
-                    ApplyImportedData(tempTable, targetTable, targetBinding);
+                    form.Show();
+                    DataTable tempTable = targetTable.Copy();
+
+                    ImportResult result = await Task.Run(() => Importer.ImportFile(selectedFilePath, tempTable));
+
+                    if (result.Success)
+                    {
+                        ApplyImportedData(tempTable, targetTable, targetBinding);
+                        form.Close();
+                    }
+                    ShowImportSummary(result, tabName);
                 }
 
-                ShowImportSummary(result, tabName);
             } catch(Exception ex)
             {
                 Log.Error(ex,

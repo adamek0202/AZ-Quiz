@@ -72,7 +72,7 @@ namespace AZ_Kviz.Forms
             catch (Exception ex)
             {
                 MsgBoxes.ErrorBox("Při načítání otázky došlo k chybě");
-                Log.Error(ex, "Selhalo načtení otázky {@id}", id);
+                Log.Error(ex, "Selhalo načtení otázky {ID}", id);
                 // Pokud selže načtení otázky z DB, zavřeme form s Cancel, ať se hra nekousne
                 DialogResult = DialogResult.Cancel;
                 Close();

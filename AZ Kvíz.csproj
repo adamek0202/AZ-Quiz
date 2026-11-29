@@ -193,6 +193,12 @@
     <Compile Include="Forms\CSVParamsForm.Designer.cs">
       <DependentUpon>CSVParamsForm.cs</DependentUpon>
     </Compile>
+    <Compile Include="Forms\ImportProgressForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\ImportProgressForm.Designer.cs">
+      <DependentUpon>ImportProgressForm.cs</DependentUpon>
+    </Compile>
     <Compile Include="Importers\CSVImporter.cs" />
     <Compile Include="Importers\ImportData.cs" />
     <Compile Include="Importers\Importer.cs" />
@@ -288,6 +294,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\CSVParamsForm.resx">
       <DependentUpon>CSVParamsForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\ImportProgressForm.resx">
+      <DependentUpon>ImportProgressForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\MainForm.resx">
       <DependentUpon>MainForm.cs</DependentUpon>

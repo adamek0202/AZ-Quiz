@@ -67,7 +67,7 @@ namespace AZ_Kviz
             catch (Exception ex)
             {
                 Log.Error(ex, "Selhalo otevření databáze {DatabaseFile}", databaseFileName);
-                throw;
+                return false;
             }
             if (!CheckDatabaseIntegrity())
             {
@@ -134,8 +134,7 @@ namespace AZ_Kviz
             }
             catch (Exception ex)
             {
-                Log.Error($"Nastala chyba při vytváření tabulek: {ex.Message}");
-                throw new InvalidOperationException("Nepodařilo se vytvořit databázové tabulky.", ex);
+                Log.Error(ex, "Při vytváření databáze došlo k chybě");
             }
         }
 
@@ -154,8 +153,6 @@ namespace AZ_Kviz
                                    AND ((@replacement = 1 AND is_replacement = 1)
                                         OR (@replacement = 0 AND (is_replacement = 0 OR is_replacement IS NULL)))
                                    ORDER BY id";
-            try
-            {
                 using (var connection = OpenConnection())
                 using (var command = new SQLiteCommand(query, connection))
                 using (var adapter = new SQLiteDataAdapter(command))
@@ -164,18 +161,11 @@ namespace AZ_Kviz
                     command.Parameters.AddWithValue("@replacement", replacement ? 1 : 0);
                     adapter.Fill(dataTable);
                 }
-            }
-            catch (Exception ex)
-            {
-                throw new Exception($"Chyba při načítání dat: {ex.Message}", ex);
-            }
             return dataTable;
         }
 
         public void SaveTable(DataTable table)
         {
-            try
-            {
                 using (SqlCursorManager.Show())
                 using (var connection = OpenConnection())
                 using (var transaction = connection.BeginTransaction())
@@ -208,11 +198,6 @@ namespace AZ_Kviz
                     transaction.Commit();
                     table.AcceptChanges();
                 }
-            }
-            catch (Exception ex)
-            {
-                throw new Exception($"Chyba při ukládání dat do databáze: {ex.Message}", ex);
-            }
         }
 
         public Task<uint> CreateNewQuestionSetAsync(string setName, string scope, uint difficulty)
@@ -272,10 +257,10 @@ namespace AZ_Kviz
 
                     transaction.Commit();
                 }
-                catch (Exception ex)
+                catch (Exception)
                 {
                     transaction.Rollback();
-                    throw new Exception($"Chyba při vytváření sady: {ex.Message}", ex);
+                    throw;
                 }
             }
 
@@ -311,10 +296,10 @@ namespace AZ_Kviz
                     transaction.Commit();
                     Log.Information($"Sada otázek {setId} byla úspěšně smazána");
                 }
-                catch (Exception ex)
+                catch (Exception)
                 {
                     transaction.Rollback();
-                    throw new Exception($"Chyba při čištění stornované sady (ID {setId}): {ex.Message}", ex);
+                    throw;
                 }
             }
         }
@@ -437,8 +422,6 @@ namespace AZ_Kviz
         {
 
             string query = "UPDATE Questions SET used = 0 WHERE set_id = @set_id";
-            try
-            {
                 using (SqlCursorManager.Show())
                 using (var connection = OpenConnection())
                 using (var cmd = new SQLiteCommand(query, connection))
@@ -446,12 +429,6 @@ namespace AZ_Kviz
                     cmd.Parameters.AddWithValue("@set_id", setId);
                     cmd.ExecuteNonQuery();
                 }
-            }
-            catch (Exception ex)
-            {
-                Log.Error(ex, "Chyba ři resetování stavu použití otázek");
-                throw;
-            }
         }
 
         public Task<List<QuestionSet>> GetAllQuestionsSetsAsync()
@@ -464,8 +441,6 @@ namespace AZ_Kviz
             var sets = new List<QuestionSet>();
             string querry = "SELECT id, name, scope, difficulty FROM QuestionSets ORDER BY id ASC";
 
-            try
-            {
                 using(var connection = OpenConnection())
                 using (var cmd = new SQLiteCommand(querry, connection))
                 {
@@ -482,11 +457,6 @@ namespace AZ_Kviz
                         }
                     }
                 }
-            }
-            catch (Exception ex)
-            {
-                throw new Exception($"Chyba při načítání sad otázek z DB: {ex.Message}", ex);
-            }
             return sets;
         }
 
