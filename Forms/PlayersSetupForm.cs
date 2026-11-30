@@ -33,6 +33,7 @@ namespace AZ_Kviz.Forms
             if (playerOneNameBox.Text.Length > 12 || playerTwoNameBox.Text.Length > 12)
             {
                 MsgBoxes.WarningBox("Jména hráčů nesmí být delší než 12 znaků");
+                return;
             }
 
             if (PlayerOneColor == PlayerTwoColor)

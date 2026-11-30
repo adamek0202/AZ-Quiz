@@ -29,10 +29,6 @@
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
-            System.Windows.Forms.ListViewItem listViewItem1 = new System.Windows.Forms.ListViewItem(new string[] {
-            "Česká literatura v období 1.sv války",
-            "Literatura",
-            "5"}, -1);
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(QuestionSetSelectForm));
             this.listView = new System.Windows.Forms.ListView();
             this.columnHeader1 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
@@ -70,8 +66,6 @@
             this.listView.Font = new System.Drawing.Font("Arial", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
             this.listView.FullRowSelect = true;
             this.listView.HideSelection = false;
-            this.listView.Items.AddRange(new System.Windows.Forms.ListViewItem[] {
-            listViewItem1});
             this.listView.Location = new System.Drawing.Point(0, 30);
             this.listView.Name = "listView";
             this.listView.Size = new System.Drawing.Size(730, 533);
@@ -256,7 +250,7 @@
             this.MinimizeBox = false;
             this.MinimumSize = new System.Drawing.Size(415, 445);
             this.Name = "QuestionSetSelectForm";
-            this.Text = "Výběr sady otázek";
+            this.Text = "AZ Kvíz - Výběr sady otázek";
             this.TopMost = true;
             this.contextMenuStrip.ResumeLayout(false);
             this.menuStrip.ResumeLayout(false);

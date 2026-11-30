@@ -1,5 +1,4 @@
 ﻿using CsvHelper;
-using CsvHelper.Configuration;
 using System;
 using System.Data;
 using System.Globalization;
@@ -22,15 +21,13 @@ namespace AZ_Kviz.Exporters
 
             try
             {
-                var config = new CsvConfiguration(CultureInfo.InvariantCulture)
+                var options = new CsvWriterOptions
                 {
-                    Delimiter = ";",
-                    HasHeaderRecord = false,
-                    Encoding = Encoding.UTF8,
+                    Separator = ';',
+                    HasHeader = false
                 };
 
-                using (var writer = new StreamWriter(filePath, false, Encoding.UTF8))
-                using (var csv = new CsvWriter(writer, config))
+                using (var csv = CsvWriter.ToFile(filePath, options))
                 {
                     foreach (DataRow row in sourceTable.Rows)
                     {
@@ -42,7 +39,7 @@ namespace AZ_Kviz.Exporters
                         csv.WriteField(questionText);
                         csv.WriteField(answerText);
 
-                        csv.NextRecord();
+                        csv.EndRecord();
                     }
                 }
 

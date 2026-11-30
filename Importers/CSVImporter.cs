@@ -1,5 +1,4 @@
 ﻿using CsvHelper;
-using CsvHelper.Configuration;
 using Serilog;
 using System;
 using System.Collections.Generic;
@@ -16,42 +15,29 @@ namespace AZ_Kviz.Importers
         {
             Log.Information("Zahájen import CSV ze souboru: {FilePath}", filePath);
 
-            
-
             try
             {
-                Encoding encoding = DetectEncoding(filePath);
-                Log.Information(
-                "CSV Import: Detekováno kódování {Encoding}",
-                encoding.EncodingName);
-                var config = new CsvConfiguration(CultureInfo.InvariantCulture)
+                var readErrors = new List<string>();
+                var config = new CsvReaderOptions
                 {
-                    HasHeaderRecord = false,
-                    DetectDelimiter = true,
-                    MissingFieldFound = null,
-                    BadDataFound = context =>
+                    HasHeader = false,
+                    OnMalformedRecord = context =>
                     {
-                        
+                        int row = (int)context.RecordNumber;
+                        Log.Warning("CSV Import: Chybný formát dat na řádku {RowNumber}", row);
+                        readErrors.Add($"Chybný formát dat na řádku {context.LineNumber}.");
                     }
                 };
 
-                using var reader = new StreamReader(filePath, encoding, true);
-                using var csv = new CsvReader(reader, config);
+                using var reader = OpenTextReader(filePath, out var encoding);
+                using var csv = CsvReader.Create(reader, config);
 
                 var rows = new List<ImportRow>();
-                var readErrors = new List<string>();
-
-                config.BadDataFound = context =>
-                {
-                    int row = context.Context.Parser.Row;
-                    Log.Warning("CSV Import: Chybný formát dat na řádku {RowNumber}", row);
-                    readErrors.Add($"Chybný formát dat na řádku {context.Context.Reader.Context.Parser.Row}.");
-                };
 
                 while (csv.Read())
                 {
-                    var record = csv.Parser.Record;
-                    int rowNumber = csv.Context.Parser.Row;
+                    var record = csv.Current.ToArray();
+                    int rowNumber = (int)csv.RowNumber;
 
                     // 1. Kontrola počtu sloupců
                     if (record == null || record.Length < Importer.RequiredFieldCount)
@@ -92,46 +78,107 @@ namespace AZ_Kviz.Importers
             }
         }
 
-        private static Encoding DetectEncoding(string filePath)
+        private static StreamReader OpenTextReader(string filePath, out Encoding encoding)
         {
-            byte[] bytes = File.ReadAllBytes(filePath);
+            var stream = new FileStream(
+                filePath,
+                FileMode.Open,
+                FileAccess.Read,
+                FileShare.Read);
 
-            if (bytes.Length >= 3 &&
-                bytes[0] == 0xEF &&
-                bytes[1] == 0xBB &&
-                bytes[2] == 0xBF)
-            {
-                return new UTF8Encoding(false);
-            }
-
-            if (bytes.Length >= 2 &&
-                bytes[0] == 0xFF &&
-                bytes[1] == 0xFE)
-            {
-                return Encoding.Unicode;
-            }
-
-            // UTF-16 BE BOM
-            if (bytes.Length >= 2 &&
-                bytes[0] == 0xFE &&
-                bytes[1] == 0xFF)
-            {
-                return Encoding.BigEndianUnicode;
-            }
-
-            // Kontrola platnosti UTF-8
             try
             {
-                var utf8 = new UTF8Encoding(false, true);
-                utf8.GetString(bytes);
+                byte[] bom = new byte[4];
+                int bytesRead = stream.Read(bom, 0, bom.Length);
 
-                return utf8;
+                int bomLength = 0;
+
+                // UTF-32 BE
+                if (bytesRead >= 4 &&
+                    bom[0] == 0x00 && bom[1] == 0x00 &&
+                    bom[2] == 0xFE && bom[3] == 0xFF)
+                {
+                    encoding = new UTF32Encoding(true, false);
+                    bomLength = 4;
+                }
+                // UTF-32 LE
+                else if (bytesRead >= 4 &&
+                         bom[0] == 0xFF && bom[1] == 0xFE &&
+                         bom[2] == 0x00 && bom[3] == 0x00)
+                {
+                    encoding = new UTF32Encoding(false, false);
+                    bomLength = 4;
+                }
+                // UTF-8
+                else if (bytesRead >= 3 &&
+                         bom[0] == 0xEF &&
+                         bom[1] == 0xBB &&
+                         bom[2] == 0xBF)
+                {
+                    encoding = new UTF8Encoding(false);
+                    bomLength = 3;
+                }
+                // UTF-16 LE
+                else if (bytesRead >= 2 &&
+                         bom[0] == 0xFF &&
+                         bom[1] == 0xFE)
+                {
+                    encoding = Encoding.Unicode;
+                    bomLength = 2;
+                }
+                // UTF-16 BE
+                else if (bytesRead >= 2 &&
+                         bom[0] == 0xFE &&
+                         bom[1] == 0xFF)
+                {
+                    encoding = Encoding.BigEndianUnicode;
+                    bomLength = 2;
+                }
+                else
+                {
+                    // Bez BOM – ověření platnosti UTF-8
+                    stream.Position = 0;
+
+                    try
+                    {
+                        var strictUtf8 = new UTF8Encoding(false, true);
+
+                        using var validator = new StreamReader(
+                            stream,
+                            strictUtf8,
+                            detectEncodingFromByteOrderMarks: false,
+                            bufferSize: 4096,
+                            leaveOpen: true);
+
+                        char[] buffer = new char[4096];
+
+                        while (validator.Read(buffer, 0, buffer.Length) > 0)
+                        {
+                        }
+
+                        encoding = new UTF8Encoding(false);
+                    }
+                    catch (DecoderFallbackException)
+                    {
+                        Log.Warning(
+                            "CSV má neplatné UTF-8 kódování, používám Windows-1250");
+
+                        encoding = Encoding.GetEncoding(1250);
+                    }
+                }
+
+                // Přeskočení BOM a návrat na začátek dat
+                stream.Position = bomLength;
+
+                return new StreamReader(
+                    stream,
+                    encoding,
+                    detectEncodingFromByteOrderMarks: false);
             }
-            catch (DecoderFallbackException)
+            catch
             {
-                // Neplatné UTF-8 -> předpoklad Windows-1250
-                Log.Warning("CSV má neplatné UTF-8 kódování, používám Windows-1250");
-                return Encoding.GetEncoding(1250);
+                stream.Dispose();
+                throw;
             }
         }
     }

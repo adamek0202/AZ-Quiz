@@ -30,7 +30,7 @@ namespace AZ_Kviz.Forms
 
             _currentSetId = setId;
             _isNewSet = isNewSet;
-            this.Text = $"Editor otázek - Sada: {setName}";
+            this.Text = $"AZ Kvíz - Editor otázek - Sada: {setName}";
 
             LoadQuestions();
         }
@@ -125,6 +125,7 @@ namespace AZ_Kviz.Forms
             try
             {
                 Cursor.Current = Cursors.WaitCursor;
+                statusLabel.Text = "Ukládám otázky...";
                 if (!AreQuestionsValid())
                 {
                     return;
@@ -154,6 +155,7 @@ namespace AZ_Kviz.Forms
             finally
             {
                 Cursor.Current = Cursors.Default;
+                statusLabel.Text = "Připraven";
             }
         }
 
@@ -251,6 +253,7 @@ namespace AZ_Kviz.Forms
             if (_importInProgress)
                 return;
 
+            statusLabel.Text = "Pracuji...";
             bool isNormalSelected =
                 tabControl.SelectedTab == normalQuestionsPage;
 
@@ -280,7 +283,10 @@ namespace AZ_Kviz.Forms
                 dialog.CheckFileExists = true;
                 dialog.CheckPathExists = true;
 
-                if (dialog.ShowDialog() != DialogResult.OK) return;
+                if (dialog.ShowDialog() != DialogResult.OK) {
+                    statusLabel.Text = "Připraven";
+                    return;
+                }
                 selectedFilePath = dialog.FileName;
             }
 
@@ -290,10 +296,14 @@ namespace AZ_Kviz.Forms
                 "Potvrdit import");
 
             if (!confirmed)
+            {
+                statusLabel.Text = "Připraven";
                 return;
+            }
 
             bool originalTabEnabled = tabControl.Enabled;
             bool originalWaitCursor = UseWaitCursor;
+            statusLabel.Text = "Importuji otázky...";
 
             _importInProgress = true;
 
@@ -333,6 +343,7 @@ namespace AZ_Kviz.Forms
                 UseWaitCursor = originalWaitCursor;
 
                 _importInProgress = false;
+                statusLabel.Text = "Připraven";
             }
             
         }

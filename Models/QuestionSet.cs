@@ -1,6 +1,6 @@
 ﻿namespace AZ_Kviz.Models
 {
-    internal class QuestionSet
+    internal sealed class QuestionSet
     {
         public uint Id { get; }
         public string Name { get; }

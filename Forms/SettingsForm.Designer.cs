@@ -315,7 +315,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(11F, 22F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(619, 265);
+            this.ClientSize = new System.Drawing.Size(614, 261);
             this.ControlBox = false;
             this.Controls.Add(this.playerTwoColorPanel);
             this.Controls.Add(this.playerOneColorPanel);
@@ -340,9 +340,9 @@
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
             this.Margin = new System.Windows.Forms.Padding(6, 4, 6, 4);
             this.MaximizeBox = false;
-            this.MaximumSize = new System.Drawing.Size(625, 294);
+            this.MaximumSize = new System.Drawing.Size(630, 300);
             this.MinimizeBox = false;
-            this.MinimumSize = new System.Drawing.Size(625, 294);
+            this.MinimumSize = new System.Drawing.Size(630, 300);
             this.Name = "SettingsForm";
             this.ShowIcon = false;
             this.ShowInTaskbar = false;

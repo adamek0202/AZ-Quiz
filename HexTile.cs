@@ -1,6 +1,7 @@
 ﻿using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Linq;
+using System.Windows.Forms;
 
 namespace AZ_Kviz
 {
@@ -37,12 +38,42 @@ namespace AZ_Kviz
             );
         }
 
-        public void Draw(Graphics g, Font font)
+        public void Draw(Graphics g, Font font, bool UseVisualEffects = true)
         {
-            using (var brush = new SolidBrush(FillColor))
+            if (Points == null || Points.Length < 3)
+                return;
+
+            if (!UseVisualEffects)
             {
-                g.FillPolygon(brush, Points);
-                g.DrawPolygon(Pens.Black, Points);
+                using (var brush = new SolidBrush(FillColor))
+                {
+                    g.FillPolygon(brush, Points);
+                    g.DrawPolygon(Pens.Black, Points);
+                }
+            }
+            else
+            {
+                using (var path = new GraphicsPath())
+                {
+                    path.AddPolygon(Points);
+
+                    RectangleF bounds = path.GetBounds();
+
+                    using (var brush = new LinearGradientBrush(
+                        bounds,
+                        ControlPaint.Light(FillColor, 0.25f),
+                        ControlPaint.Dark(FillColor, 0.15f),
+                        LinearGradientMode.Vertical))
+                    {
+                        g.FillPath(brush, path);
+                    }
+
+                   using (var pen = new Pen(
+                   ControlPaint.Dark(FillColor, 0.35f), 1f))
+                   {
+                        g.DrawPath(pen, path);
+                   }
+                } 
             }
 
             if (!string.IsNullOrEmpty(Label))

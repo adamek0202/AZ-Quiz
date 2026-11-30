@@ -284,6 +284,7 @@
             // 
             // gameBoard
             // 
+            this.gameBoard.BackColor = System.Drawing.Color.Transparent;
             this.gameBoard.FitToTiles = true;
             this.gameBoard.Interactive = true;
             this.gameBoard.Location = new System.Drawing.Point(3, 88);
@@ -291,6 +292,7 @@
             this.gameBoard.Size = new System.Drawing.Size(498, 456);
             this.gameBoard.TabIndex = 0;
             this.gameBoard.Text = "gameBoard";
+            this.gameBoard.UseVisualEffects = false;
             // 
             // tableLayoutPanel1
             // 

@@ -62,6 +62,7 @@
             this.timeIndicator.InnerMargin = 0;
             this.timeIndicator.InnerWidth = 0;
             this.timeIndicator.Location = new System.Drawing.Point(1479, 404);
+            this.timeIndicator.Margin = new System.Windows.Forms.Padding(0);
             this.timeIndicator.MarqueeAnimationSpeed = 2000;
             this.timeIndicator.Maximum = 10;
             this.timeIndicator.Name = "timeIndicator";
@@ -115,12 +116,12 @@
             // 
             this.playerTwoLabel.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.playerTwoLabel.BackColor = System.Drawing.Color.Transparent;
-            this.playerTwoLabel.Font = new System.Drawing.Font("Arial", 99.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
+            this.playerTwoLabel.Font = new System.Drawing.Font("Bahnschrift SemiBold", 99.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
             this.playerTwoLabel.ForeColor = System.Drawing.Color.DeepSkyBlue;
-            this.playerTwoLabel.Location = new System.Drawing.Point(1058, 9);
+            this.playerTwoLabel.Location = new System.Drawing.Point(1106, 9);
             this.playerTwoLabel.Name = "playerTwoLabel";
             this.playerTwoLabel.RightToLeft = System.Windows.Forms.RightToLeft.No;
-            this.playerTwoLabel.Size = new System.Drawing.Size(850, 149);
+            this.playerTwoLabel.Size = new System.Drawing.Size(802, 162);
             this.playerTwoLabel.TabIndex = 4;
             this.playerTwoLabel.Text = "Tým 2";
             this.playerTwoLabel.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
@@ -129,11 +130,11 @@
             // 
             this.playerOneLabel.BackColor = System.Drawing.Color.Transparent;
             this.playerOneLabel.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.playerOneLabel.Font = new System.Drawing.Font("Arial", 99.75F, System.Drawing.FontStyle.Underline, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
+            this.playerOneLabel.Font = new System.Drawing.Font("Bahnschrift SemiBold", 99.75F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Underline))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.playerOneLabel.ForeColor = System.Drawing.Color.Orange;
             this.playerOneLabel.Location = new System.Drawing.Point(12, 0);
             this.playerOneLabel.Name = "playerOneLabel";
-            this.playerOneLabel.Size = new System.Drawing.Size(850, 149);
+            this.playerOneLabel.Size = new System.Drawing.Size(817, 171);
             this.playerOneLabel.TabIndex = 4;
             this.playerOneLabel.Text = "Tým 1";
             // 
@@ -279,6 +280,7 @@
             // 
             // gameBoard
             // 
+            this.gameBoard.BackColor = System.Drawing.Color.Transparent;
             this.gameBoard.Dock = System.Windows.Forms.DockStyle.Fill;
             this.gameBoard.FitToTiles = false;
             this.gameBoard.Interactive = true;
@@ -287,12 +289,12 @@
             this.gameBoard.Size = new System.Drawing.Size(1920, 1080);
             this.gameBoard.TabIndex = 6;
             this.gameBoard.Text = "gameBoard1";
+            this.gameBoard.UseVisualEffects = true;
             // 
             // PublicDisplay
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(11F, 22F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.DimGray;
             this.ClientSize = new System.Drawing.Size(1920, 1080);
             this.ControlBox = false;
             this.Controls.Add(this.playerTwoLabel);
@@ -302,6 +304,7 @@
             this.Controls.Add(this.playerOneScoreLabel);
             this.Controls.Add(this.timeIndicator);
             this.Controls.Add(this.gameBoard);
+            this.DoubleBuffered = true;
             this.Font = new System.Drawing.Font("Arial", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
@@ -311,6 +314,7 @@
             this.Name = "PublicDisplay";
             this.SizeGripStyle = System.Windows.Forms.SizeGripStyle.Hide;
             this.Text = "AZ-Kvíz - Herní plán";
+            this.Resize += new System.EventHandler(this.PublicDisplay_Resize);
             this.conclusionPanel.ResumeLayout(false);
             this.conclusionPanel.PerformLayout();
             this.ResumeLayout(false);

@@ -1,9 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
-using SixLabors.Fonts.Unicode;
 using System.Drawing.Drawing2D;
 using System.Drawing;
-using System.Drawing.Drawing2D;
 using System.Globalization;
 using System.IO;
 using System.Linq;
@@ -23,6 +21,8 @@ namespace AZ_Kviz.Components
         private Color playerTwoColor = Color.DeepSkyBlue;
 
         private int highlightedTileIndex = -1;
+
+        public bool UseVisualEffects { get; set; } = true;
 
         public bool Interactive { get; set; } = true;
 
@@ -50,7 +50,11 @@ namespace AZ_Kviz.Components
                 ControlStyles.UserPaint |
                 ControlStyles.AllPaintingInWmPaint |
                 ControlStyles.OptimizedDoubleBuffer |
-                ControlStyles.ResizeRedraw, true);
+                ControlStyles.ResizeRedraw |
+                ControlStyles.SupportsTransparentBackColor, true
+            );
+
+            BackColor = Color.Transparent;
             labelFont = new Font("Arial", 36, FontStyle.Bold);
             LoadSvg(Properties.Resources.map_l);
         }
@@ -228,7 +232,7 @@ namespace AZ_Kviz.Components
                     if (i == highlightedTileIndex)
                         continue;
 
-                    tiles[i].Draw(g, labelFont);
+                    tiles[i].Draw(g, labelFont, UseVisualEffects);
                 }
 
                 if (highlightedTileIndex >= 0 &&
@@ -397,7 +401,7 @@ namespace AZ_Kviz.Components
                 g.ScaleTransform(zoom, zoom);
                 g.TranslateTransform(-center.X, -center.Y);
 
-                tile.Draw(g, labelFont);
+                tile.Draw(g, labelFont, UseVisualEffects);
             }
             finally
             {

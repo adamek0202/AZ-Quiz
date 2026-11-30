@@ -1,4 +1,5 @@
-﻿using AZ_Kviz.Utils;
+﻿using AZ_Kviz.Configuration;
+using AZ_Kviz.Utils;
 using Serilog;
 using System;
 using System.Windows.Forms;
@@ -7,6 +8,8 @@ namespace AZ_Kviz.Forms
 {
     internal partial class QuestionForm : BaseForm
     {
+        private readonly AppServices services;
+
         private bool isReplacement;
         private bool timerStarted = false;
         private readonly GameState gameState;
@@ -16,7 +19,7 @@ namespace AZ_Kviz.Forms
         internal Answers Answer;
         internal uint QuestionId { get; private set; }
 
-        public QuestionForm(uint id, uint setId, bool isReplacement, GameState gameState, Countdown countdown, DatabaseFunctions database)
+        public QuestionForm(AppServices services, uint id, uint setId, bool isReplacement, GameState gameState, Countdown countdown, DatabaseFunctions database)
         {
             InitializeComponent();
 
@@ -25,6 +28,7 @@ namespace AZ_Kviz.Forms
             this.database = database ?? throw new ArgumentNullException(nameof(database));
             this.isReplacement = isReplacement;
             this.Text = $"Otázka číslo {id}";
+            timeTextBox.Text = services.Config.Gameplay.Timeouts.AnswerTimeoutSeconds.ToString();
 
             countdown.TimerTicked += Countdown_TimerTicked;
             countdown.Finished += Countdown_Finished;

@@ -62,12 +62,15 @@
             this.helpMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripSeparator4 = new System.Windows.Forms.ToolStripSeparator();
             this.aboutMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.statusStrip = new System.Windows.Forms.StatusStrip();
+            this.statusLabel = new System.Windows.Forms.ToolStripStatusLabel();
             this.tabControl.SuspendLayout();
             this.normalQuestionsPage.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvNormal)).BeginInit();
             this.replacementQuestionsPage.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvReplacement)).BeginInit();
             this.menuStrip.SuspendLayout();
+            this.statusStrip.SuspendLayout();
             this.SuspendLayout();
             // 
             // tabControl
@@ -355,11 +358,28 @@
             this.aboutMenuItem.Size = new System.Drawing.Size(199, 26);
             this.aboutMenuItem.Text = "O Aplikaci";
             // 
+            // statusStrip
+            // 
+            this.statusStrip.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.statusLabel});
+            this.statusStrip.Location = new System.Drawing.Point(0, 591);
+            this.statusStrip.Name = "statusStrip";
+            this.statusStrip.Size = new System.Drawing.Size(1169, 22);
+            this.statusStrip.TabIndex = 3;
+            this.statusStrip.Text = "statusStrip1";
+            // 
+            // statusLabel
+            // 
+            this.statusLabel.Name = "statusLabel";
+            this.statusLabel.Size = new System.Drawing.Size(57, 17);
+            this.statusLabel.Text = "Připraven";
+            // 
             // QuestionsEditorForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(11F, 22F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1169, 613);
+            this.Controls.Add(this.statusStrip);
             this.Controls.Add(this.tabControl);
             this.Controls.Add(this.menuStrip);
             this.Font = new System.Drawing.Font("Arial", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
@@ -369,7 +389,7 @@
             this.MaximizeBox = false;
             this.MinimizeBox = false;
             this.Name = "QuestionsEditorForm";
-            this.Text = "Editor otázek";
+            this.Text = "AZ Kvíz - Editor otázek";
             this.TopMost = true;
             this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.QuestionsEditorForm_FormClosing);
@@ -380,6 +400,8 @@
             ((System.ComponentModel.ISupportInitialize)(this.dgvReplacement)).EndInit();
             this.menuStrip.ResumeLayout(false);
             this.menuStrip.PerformLayout();
+            this.statusStrip.ResumeLayout(false);
+            this.statusStrip.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -420,5 +442,7 @@
         private System.Windows.Forms.ToolStripMenuItem sortByQuestionDescendingMenuItem;
         private System.Windows.Forms.ToolStripMenuItem sortByAnswerAscendingMenuItem;
         private System.Windows.Forms.ToolStripMenuItem sortByAnswerDescendingMenuItem;
+        private System.Windows.Forms.StatusStrip statusStrip;
+        private System.Windows.Forms.ToolStripStatusLabel statusLabel;
     }
 }

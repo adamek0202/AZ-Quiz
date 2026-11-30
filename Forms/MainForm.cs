@@ -50,16 +50,6 @@ namespace AZ_Kviz.Forms
             Game_StatsChanged();
         }
 
-        protected override void OnShown(EventArgs e)
-        {
-            base.OnShown(e);
-
-            MessageBox.Show(
-                $"GameBoard: {gameBoard.Width} × {gameBoard.Height}\n" +
-                $"Dock: {gameBoard.Dock}\n" +
-                $"Parent: {gameBoard.Parent?.Name}");
-        }
-
         private void OnGameBoardTileClicked(uint index, HexTile tile)
         {
             if (tile.State == TileManager.TileStates.Clear)
@@ -89,7 +79,7 @@ namespace AZ_Kviz.Forms
 
         private void OpenQuestionForm(uint index, bool isAlternativeQuestion)
         {
-            using (var qf = new QuestionForm(index + 1, currentSetId, isAlternativeQuestion, gameState, countdown, database))
+            using (var qf = new QuestionForm(services ,index + 1, currentSetId, isAlternativeQuestion, gameState, countdown, database))
             {
                 pd.HighlightField(index);
                 if (qf.ShowDialog() == DialogResult.OK)
