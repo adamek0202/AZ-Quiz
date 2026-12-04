@@ -40,42 +40,56 @@ namespace AZ_Kviz
             /* 27 (28) */ new int[] { 20, 26 }
         };
 
-        public static bool CheckWin(List<HexTile> tiles, TileManager.TileStates playerState)
+        public static bool CheckWin(
+            List<HexTile> tiles,
+            TileManager.TileStates playerState)
         {
             if (playerState != TileManager.TileStates.FirstPlayer_Used &&
                 playerState != TileManager.TileStates.SecondPlayer_Used)
-                return false;
-
-            var queue = new Queue<int>();
-            var visited = new HashSet<int>();
-
-            bool hitLeft = false;
-            bool hitRight = false;
-
-            foreach (int index in BottomEdge)
             {
-                if (index < tiles.Count && tiles[index].State == playerState)
-                {
-                    queue.Enqueue(index);
-                    visited.Add(index);
-                }
+                return false;
             }
 
-            if (queue.Count == 0) return false;
+            var visited = new HashSet<int>();
+            var queue = new Queue<int>();
 
-            while (queue.Count > 0)
+            foreach (int start in BottomEdge)
             {
-                int current = queue.Dequeue();
-
-                if (LeftEdge.Contains(current)) hitLeft = true;
-                if (RightEdge.Contains(current)) hitRight = true;
-
-                if (hitLeft && hitRight) return true;
-
-                foreach (int neighbor in Neighbors[current])
+                if (start >= tiles.Count ||
+                    visited.Contains(start) ||
+                    tiles[start].State != playerState)
                 {
-                    if (!visited.Contains(neighbor) && neighbor < tiles.Count && tiles[neighbor].State == playerState)
+                    continue;
+                }
+
+                bool hitLeft = false;
+                bool hitRight = false;
+
+                queue.Enqueue(start);
+                visited.Add(start);
+
+                while (queue.Count > 0)
+                {
+                    int current = queue.Dequeue();
+
+                    if (LeftEdge.Contains(current))
+                        hitLeft = true;
+
+                    if (RightEdge.Contains(current))
+                        hitRight = true;
+
+                    if (hitLeft && hitRight)
+                        return true;
+
+                    foreach (int neighbor in Neighbors[current])
                     {
+                        if (neighbor >= tiles.Count ||
+                            visited.Contains(neighbor) ||
+                            tiles[neighbor].State != playerState)
+                        {
+                            continue;
+                        }
+
                         visited.Add(neighbor);
                         queue.Enqueue(neighbor);
                     }

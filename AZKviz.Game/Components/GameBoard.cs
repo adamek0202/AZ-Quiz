@@ -14,7 +14,6 @@ namespace AZ_Kviz.Components
     {
         private readonly List<HexTile> tiles = new List<HexTile>();
 
-        private readonly Font labelFont;
         private RectangleF svgViewBox;
 
         private Color playerOneColor = Color.Orange;
@@ -25,6 +24,8 @@ namespace AZ_Kviz.Components
         public bool UseVisualEffects { get; set; } = true;
 
         public bool Interactive { get; set; } = true;
+
+        public Font LabelFont { get; set; } = new Font("Arial", 36, FontStyle.Bold);
 
         internal event Action<uint, HexTile> TileClicked;
 
@@ -55,7 +56,6 @@ namespace AZ_Kviz.Components
             );
 
             BackColor = Color.Transparent;
-            labelFont = new Font("Arial", 36, FontStyle.Bold);
             LoadSvg(Properties.Resources.map_l);
         }
 
@@ -232,7 +232,7 @@ namespace AZ_Kviz.Components
                     if (i == highlightedTileIndex)
                         continue;
 
-                    tiles[i].Draw(g, labelFont, UseVisualEffects);
+                    tiles[i].Draw(g, LabelFont, UseVisualEffects);
                 }
 
                 if (highlightedTileIndex >= 0 &&
@@ -384,7 +384,7 @@ namespace AZ_Kviz.Components
         protected override void Dispose(bool disposing)
         {
             if (disposing)
-                labelFont.Dispose();
+                LabelFont.Dispose();
 
             base.Dispose(disposing);
         }
@@ -401,7 +401,7 @@ namespace AZ_Kviz.Components
                 g.ScaleTransform(zoom, zoom);
                 g.TranslateTransform(-center.X, -center.Y);
 
-                tile.Draw(g, labelFont, UseVisualEffects);
+                tile.Draw(g, LabelFont, UseVisualEffects);
             }
             finally
             {

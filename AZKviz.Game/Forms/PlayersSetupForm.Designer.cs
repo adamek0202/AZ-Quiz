@@ -232,7 +232,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(11F, 22F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(539, 191);
+            this.ClientSize = new System.Drawing.Size(539, 186);
             this.ControlBox = false;
             this.Controls.Add(this.cancelButton);
             this.Controls.Add(this.startButton);
@@ -243,9 +243,9 @@
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
             this.Margin = new System.Windows.Forms.Padding(6, 4, 6, 4);
             this.MaximizeBox = false;
-            this.MaximumSize = new System.Drawing.Size(545, 220);
+            this.MaximumSize = new System.Drawing.Size(555, 225);
             this.MinimizeBox = false;
-            this.MinimumSize = new System.Drawing.Size(545, 220);
+            this.MinimumSize = new System.Drawing.Size(555, 225);
             this.Name = "PlayersSetupForm";
             this.ShowIcon = false;
             this.ShowInTaskbar = false;

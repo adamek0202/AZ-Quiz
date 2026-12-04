@@ -177,7 +177,16 @@
   <ItemGroup>
     <Compile Include="Answers.cs" />
     <Compile Include="AppServices.cs" />
+    <Compile Include="Components\CountdownIndicator.cs">
+      <SubType>Component</SubType>
+    </Compile>
     <Compile Include="Components\GameBoard.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Components\PlayerPanel.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Components\ResultsPanel.cs">
       <SubType>Component</SubType>
     </Compile>
     <Compile Include="Configuration\AppConfig.cs" />
@@ -284,6 +293,7 @@
     <Compile Include="Models\QuestionSet.cs" />
     <Compile Include="SoundManager.cs" />
     <Compile Include="TileManager.cs" />
+    <Compile Include="Utils\BackgroundGenerator.cs" />
     <Compile Include="Utils\MsgBoxes.cs" />
     <Compile Include="WinChecker.cs" />
     <Compile Include="Forms\WindowUtils.cs" />

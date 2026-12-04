@@ -30,7 +30,7 @@ namespace AZ_Kviz.Forms
         {
             try
             {
-                //listView.Items.Clear();
+                listView.Items.Clear();
                 List<QuestionSet> questionSets;
                 using (SqlCursorManager.Show())
                 {
@@ -85,15 +85,13 @@ namespace AZ_Kviz.Forms
 
                 try
                 {
-                     uint newSetId = await database.CreateNewQuestionSetAsync(setName.Trim(), scope.Trim(), difficulty);
+                    uint newSetId = await database.CreateNewQuestionSetAsync(setName.Trim(), scope.Trim(), difficulty);
 
-                    // 2. Otevřeme editor s příznakem isNewSet = true
                     using (var editorForm = new QuestionsEditorForm(newSetId, setName, isNewSet: true, database: database))
                     {
                         editorForm.ShowDialog();
                     }
 
-                    // Seznam se obnoví (pokud uživatel dal storno, nová sada v něm už nebude, protože se smazala)
                     LoadQuestionsSets();
                 }
                 catch (Exception ex)
@@ -111,7 +109,6 @@ namespace AZ_Kviz.Forms
                 ListViewItem selectedItem = listView.SelectedItems[0];
                 if (selectedItem.Tag is QuestionSet selectedSet)
                 {
-                    // Otevíráme existující, takže isNewSet = false
                     using (var editorForm = new QuestionsEditorForm(selectedSet.Id, selectedSet.Name, isNewSet: false, database: database))
                     {
                         editorForm.ShowDialog();

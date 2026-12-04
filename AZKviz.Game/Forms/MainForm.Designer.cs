@@ -325,6 +325,7 @@
             this.resetButton.TabIndex = 0;
             this.resetButton.Text = "Reset";
             this.resetButton.UseVisualStyleBackColor = false;
+            this.resetButton.Click += new System.EventHandler(this.ResetButton_Click);
             // 
             // concludeButton
             // 
@@ -338,6 +339,7 @@
             this.concludeButton.TabIndex = 1;
             this.concludeButton.Text = "Vyhodnotit";
             this.concludeButton.UseVisualStyleBackColor = false;
+            this.concludeButton.Click += new System.EventHandler(this.EvaluateButton_Click);
             // 
             // nextPlayerButton
             // 
@@ -351,6 +353,7 @@
             this.nextPlayerButton.TabIndex = 2;
             this.nextPlayerButton.Text = "Nový tah";
             this.nextPlayerButton.UseVisualStyleBackColor = false;
+            this.nextPlayerButton.Click += new System.EventHandler(this.SkipPlayerButton_Click);
             // 
             // endButton
             // 
@@ -365,6 +368,7 @@
             this.endButton.TabIndex = 3;
             this.endButton.Text = "Konec";
             this.endButton.UseVisualStyleBackColor = false;
+            this.endButton.Click += new System.EventHandler(this.ExitButton_Click);
             // 
             // MainForm
             // 

@@ -81,7 +81,7 @@
             this.tabControl.Location = new System.Drawing.Point(0, 30);
             this.tabControl.Name = "tabControl";
             this.tabControl.SelectedIndex = 0;
-            this.tabControl.Size = new System.Drawing.Size(1169, 583);
+            this.tabControl.Size = new System.Drawing.Size(1169, 561);
             this.tabControl.TabIndex = 1;
             // 
             // normalQuestionsPage
@@ -90,7 +90,7 @@
             this.normalQuestionsPage.Location = new System.Drawing.Point(4, 31);
             this.normalQuestionsPage.Name = "normalQuestionsPage";
             this.normalQuestionsPage.Padding = new System.Windows.Forms.Padding(3);
-            this.normalQuestionsPage.Size = new System.Drawing.Size(1161, 548);
+            this.normalQuestionsPage.Size = new System.Drawing.Size(1161, 526);
             this.normalQuestionsPage.TabIndex = 0;
             this.normalQuestionsPage.Text = "Otázky";
             this.normalQuestionsPage.UseVisualStyleBackColor = true;
@@ -114,7 +114,7 @@
             this.dgvNormal.RowHeadersVisible = false;
             this.dgvNormal.RowTemplate.Height = 25;
             this.dgvNormal.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect;
-            this.dgvNormal.Size = new System.Drawing.Size(1155, 542);
+            this.dgvNormal.Size = new System.Drawing.Size(1155, 520);
             this.dgvNormal.TabIndex = 0;
             // 
             // colNormalId
@@ -379,8 +379,8 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(11F, 22F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1169, 613);
-            this.Controls.Add(this.statusStrip);
             this.Controls.Add(this.tabControl);
+            this.Controls.Add(this.statusStrip);
             this.Controls.Add(this.menuStrip);
             this.Font = new System.Drawing.Font("Arial", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));

@@ -20,22 +20,29 @@ namespace AZ_Kviz
         private Color _playerOneColor;
         private Color _playerTwoColor;
 
-        public MyAppContext(DatabaseFunctions database, AppServices services)
+        public MyAppContext(
+            DatabaseFunctions database,
+            AppServices services)
         {
-            this.database = database ?? throw new ArgumentNullException(nameof(database));
-            this.services = services ?? throw new ArgumentNullException(nameof(services));
+            this.database = database
+                ?? throw new ArgumentNullException(nameof(database));
+
+            this.services = services
+                ?? throw new ArgumentNullException(nameof(services));
+
             ShowQuestionSetSelect();
         }
 
         private void ShowQuestionSetSelect()
         {
-            var selectForm = new QuestionSetSelectForm(database, services);
+            var form = new QuestionSetSelectForm(database, services);
 
-            selectForm.FormClosed += (s, e) =>
+            form.FormClosed += (s, e) =>
             {
-                if (selectForm.DialogResult == DialogResult.OK)
+                if (form.DialogResult == DialogResult.OK)
                 {
-                    _selectedSetId = selectForm.SelectedSetId;
+                    _selectedSetId = form.SelectedSetId;
+
                     ShowPlayersSetup();
                 }
                 else
@@ -44,7 +51,7 @@ namespace AZ_Kviz
                 }
             };
 
-            selectForm.Show();
+            form.Show();
         }
 
         private void ShowPlayersSetup()
@@ -74,29 +81,56 @@ namespace AZ_Kviz
 
         private void StartGame()
         {
-            var gameState = new GameState(_playerOneName, _playerOneColor, _playerTwoName, _playerTwoColor);
-            var countdown = new Countdown(services.Config.Gameplay.Timeouts.AnswerTimeoutSeconds);
-
+            Countdown countdown = null;
             MainForm mainGameForm;
+
             try
             {
+                var gameState = new GameState(
+                    _playerOneName,
+                    _playerOneColor,
+                    _playerTwoName,
+                    _playerTwoColor);
+
+                countdown = new Countdown(
+                    services.Config.Gameplay.Timeouts.AnswerTimeoutSeconds);
+
                 database.ResetQuestionUsage(_selectedSetId);
-                mainGameForm = new MainForm(_selectedSetId, gameState, countdown, database, services);
+
+                mainGameForm = new MainForm(
+                    _selectedSetId,
+                    gameState,
+                    countdown,
+                    database,
+                    services);
             }
             catch (Exception ex)
             {
-                countdown.Dispose();
+                countdown?.Dispose();
+
                 Log.Error(ex, "Chyba při inicializaci hry.");
-                MsgBoxes.ErrorBox("Během přípravy hry došlo k chybě");
+
+                MsgBoxes.ErrorBox(
+                    "Během přípravy hry došlo k chybě");
+
                 ShowQuestionSetSelect();
                 return;
             }
 
-            this.MainForm = mainGameForm;
-
             mainGameForm.FormClosed += (s, e) =>
             {
-                ShowQuestionSetSelect();
+                Log.Information(
+                    "Hra byla ukončena. Důvod: {CloseReason}",
+                    e.CloseReason);
+
+                if (e.CloseReason == CloseReason.UserClosing)
+                {
+                    ShowQuestionSetSelect();
+                }
+                else
+                {
+                    ExitThread();
+                }
             };
 
             mainGameForm.Show();

@@ -3,7 +3,7 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.14.36915.13
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AZ Kvíz", "AZ Kvíz.csproj", "{47472F95-C8DF-4F16-B319-53680347DAC1}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AZ Kvíz", "AZKviz.Game\AZ Kvíz.csproj", "{47472F95-C8DF-4F16-B319-53680347DAC1}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

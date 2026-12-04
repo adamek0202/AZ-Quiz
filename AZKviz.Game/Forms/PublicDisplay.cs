@@ -46,10 +46,11 @@ namespace AZ_Kviz
             gameState.PlayerChanged += Game_PlayerChanged;
             gameState.StatsChanged += Game_StatsChanged;
 
+            playerOnePanel.PlayerName = gameState.PlayerOne.Name;
+            playerTwoPanel.PlayerName = gameState.PlayerTwo.Name;
 
-            // Nastavení reálných jmen hráčů pro zobrazení na veřejném monitoru
-            playerOneLabel.Text = gameState.PlayerOne.Name;
-            playerTwoLabel.Text = gameState.PlayerTwo.Name;
+            playerOnePanel.PlayerColor = gameState.PlayerOne.Color;
+            playerTwoPanel.PlayerColor = gameState.PlayerTwo.Color;
 
             // Inicializace výchozího stavu
             Game_PlayerChanged();
@@ -58,14 +59,19 @@ namespace AZ_Kviz
 
         public void Conclude()
         {
-            if (conclusionPanel.Visible) return;
-            conclusionPanel.Visible = true;
-
+            if (resultsPanel.Visible) return;
+            
             // Statistiky na konci hry taháme přímo z instancí hráčů
-            playerOneCorrectBox.Text = gameState.PlayerOne.Correct.ToString();
-            playerOneIncorrectBox.Text = gameState.PlayerOne.Incorrect.ToString();
-            playerTwoCorrectBox.Text = gameState.PlayerTwo.Correct.ToString();
-            playerTwoIncorrectBox.Text = gameState.PlayerTwo.Incorrect.ToString();
+            resultsPanel.Player1Correct = gameState.PlayerOne.Correct;
+            resultsPanel.Player1Wrong = gameState.PlayerOne.Incorrect;
+
+            resultsPanel.Player2Correct = gameState.PlayerTwo.Correct;
+            resultsPanel.Player2Wrong = gameState.PlayerTwo.Incorrect;
+
+            resultsPanel.Player1Color = gameState.PlayerOne.Color;
+            resultsPanel.Player2Color = gameState.PlayerTwo.Color;
+            
+            resultsPanel.Visible = true;
         }
 
         public void HighlightField(uint fieldId) => gameBoard.HighlightField(fieldId);
@@ -80,8 +86,8 @@ namespace AZ_Kviz
 
         private void UpdateStats()
         {
-            playerOneScoreLabel.Text = gameState.PlayerOne.Points.ToString();
-            playerTwoScoreLabel.Text = gameState.PlayerTwo.Points.ToString();
+            playerOnePanel.Score = gameState.PlayerOne.Points;
+            playerTwoPanel.Score = gameState.PlayerTwo.Points;
         }
 
         private void Game_PlayerChanged()
@@ -98,9 +104,6 @@ namespace AZ_Kviz
             bool playerTwoActive = ReferenceEquals(
                 gameState.CurrentPlayer,
                 gameState.PlayerTwo);
-
-            playerOneLabel.Font = playerOneActive ? activeFont : inactiveFont;
-            playerTwoLabel.Font = playerTwoActive ? activeFont : inactiveFont;
         }
 
         private void Countdown_Finished()
@@ -128,8 +131,6 @@ namespace AZ_Kviz
                 }
 
                 timeIndicator.AnimationSpeed = 0;
-
-                timeIndicator.Visible = false;
                 timeIndicator.Maximum = remaining;
                 timeIndicator.Value = remaining;
                 timeIndicator.Text = remaining.ToString();
@@ -146,7 +147,7 @@ namespace AZ_Kviz
 
         public void Reset()
         {
-            conclusionPanel.Visible = false;
+            resultsPanel.Visible = false;
             gameBoard.Reset();
         }
 
@@ -214,7 +215,7 @@ namespace AZ_Kviz
             if (ClientSize.Width <= 0 || ClientSize.Height <= 0)
                 return;
 
-            Bitmap newBitmap = CreateBackground(
+            Bitmap newBitmap = Utils.BackgroundGenerator.CreateBackground(
                 ClientSize.Width,
                 ClientSize.Height);
 
@@ -224,108 +225,6 @@ namespace AZ_Kviz
             oldBitmap?.Dispose();
 
             Invalidate();
-        }
-
-        private Bitmap CreateBackground(int width, int height)
-        {
-            Bitmap bitmap = new Bitmap(
-                width,
-                height,
-                PixelFormat.Format32bppArgb);
-
-            BitmapData data = bitmap.LockBits(
-                new Rectangle(0, 0, width, height),
-                ImageLockMode.WriteOnly,
-                PixelFormat.Format32bppArgb);
-
-            int stride = data.Stride;
-            byte[] pixels = new byte[stride * height];
-
-            // Předpočítání prostorových složek září
-            float[] glowX = new float[width];
-            float[] glowY = new float[height];
-
-            for (int x = 0; x < width; x++)
-            {
-                float dx = (x / (float)width - 0.50f) / 0.42f;
-                glowX[x] = (float)Math.Exp(-dx * dx * 2f);
-            }
-
-            for (int y = 0; y < height; y++)
-            {
-                float dy = (y / (float)height - 0.48f) / 0.75f;
-                glowY[y] = (float)Math.Exp(-dy * dy * 2f);
-            }
-
-            for (int y = 0; y < height; y++)
-            {
-                float fy = y / (float)height;
-
-                for (int x = 0; x < width; x++)
-                {
-                    float fx = x / (float)width;
-
-                    // Základní barevný přechod
-                    float r = 10 + 15 * fx;
-                    float g = 15 + 3 * fx;
-                    float b = 43 + 22 * fx;
-
-                    // Hlavní fialová záře
-                    float purple = glowX[x] * glowY[y];
-
-                    r += 22 * purple;
-                    g += 7 * purple;
-                    b += 43 * purple;
-
-                    // Modrá záře vpravo nahoře
-                    float bx = (fx - 0.92f) / 0.38f;
-                    float by = (fy - 0.12f) / 0.50f;
-                    float blue = (float)Math.Exp(
-                        -(bx * bx + by * by) * 2f);
-
-                    r += 1 * blue;
-                    g += 9 * blue;
-                    b += 29 * blue;
-
-                    // Velmi decentní oranžová záře vlevo dole
-                    float ox = (fx - 0.05f) / 0.35f;
-                    float oy = (fy - 0.90f) / 0.40f;
-                    float orange = (float)Math.Exp(
-                        -(ox * ox + oy * oy) * 2f);
-
-                    r += 14 * orange;
-                    g += 5 * orange;
-                    b += 1 * orange;
-
-                    // Jemný dithering
-                    uint hash = (uint)(x * 374761393 + y * 668265263);
-                    hash = (hash ^ (hash >> 13)) * 1274126177;
-                    hash ^= hash >> 16;
-
-                    float noise = ((hash & 255) / 255f - 0.5f) * 2f;
-
-                    r += noise * 1.2f;
-                    g += noise * 1.2f;
-                    b += noise * 1.2f;
-
-                    int index = y * stride + x * 4;
-
-                    pixels[index] = (byte)Clamp(b, 0, 255);
-                    pixels[index + 1] = (byte)Clamp(g, 0, 255);
-                    pixels[index + 2] = (byte)Clamp(r, 0, 255);
-                    pixels[index + 3] = 255;
-                }
-            }
-
-            Marshal.Copy(pixels, 0, data.Scan0, pixels.Length);
-            bitmap.UnlockBits(data);
-
-            return bitmap;
-        }
-
-        private float Clamp(float value, int min, int max)
-        {
-            return ((value < min) ? min : (value > max) ? max : value);
         }
     }
 }
